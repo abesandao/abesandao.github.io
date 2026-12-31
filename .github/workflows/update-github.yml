@@ -1,0 +1,24 @@
+# 1日1回、GitHubの活動を調べてページに反映する
+name: GitHubの活動を更新
+on:
+  schedule:
+    - cron: '17 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/update-github.mjs
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'GitHubの活動を更新'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
