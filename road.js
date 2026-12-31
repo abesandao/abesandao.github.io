@@ -140,7 +140,7 @@
     const width = kind === 'tall' ? W * .86 : Math.min(W * .47, 900);
     const c = document.createElement('canvas').getContext('2d');
     const longest = Math.max(...lines.map((l) => [...l].reduce((n, ch) => n + (/[ -~]/.test(ch) ? .62 : 1), 0)));
-    const size = Math.min(width / longest, H * .13), font = `${size}px "Yusei Magic", sans-serif`;
+    const size = Math.min(width / longest, H * .13), font = `bold ${size}px "BIZ UDPGothic", sans-serif`;
     c.canvas.width = W; c.canvas.height = Math.ceil(size * 1.3 * lines.length);
     c.font = font; c.fillStyle = '#cfdcff'; c.textAlign = 'center'; c.textBaseline = 'middle';
     const cx = kind === 'tall' ? W / 2 : W * .74, top = kind === 'tall' ? H * .05 : H * .13;
@@ -196,7 +196,7 @@
     try { localStorage.setItem('visitor', value); } catch { /* 保存できない設定 */ }
     return value;
   }
-  const font = document.fonts.load('40px "Yusei Magic"', 'あなたは人目ですこんばん0123456789').catch(() => {});
+  const font = document.fonts.load('bold 40px "BIZ UDPGothic"', 'あなたは人目ですこんばん0123456789').catch(() => {});
   visitor().then((n) => ['あなたは', `${n}人目です`], () => ['こんばんは']).then(async (text) => {
     await Promise.race([font, new Promise((r) => { setTimeout(r, 3000); })]);
     message = text; born = performance.now() / 1000;
